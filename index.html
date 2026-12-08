@@ -78,7 +78,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px
 .hist{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .hist:first-child{border-top:0}
 .tag{display:inline-block;width:22px;height:22px;border-radius:6px;text-align:center;font-family:var(--display);font-weight:800;line-height:22px;color:var(--bg);background:var(--ink);margin-right:8px}
-.tag.C{background:var(--work)} .tag.T1{background:var(--accent)}
+.tag.C{background:var(--work)} .tag.T1,.tag.T2{background:var(--accent)} .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px} .seg button{border:0;background:none;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:inherit} .seg button.on{background:var(--ink);color:var(--surface)}
 .chart{width:100%;height:auto;display:block}
 ul.tips{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -237,7 +237,23 @@ const PO={
  curlA:[60,15,60,25,60,54,61,72,61,90,58,72,58,90,61,40,62,54,58,40,58,54],
  curlB:[60,15,60,25,60,54,61,72,61,90,58,72,58,90,62,40,70,31,59,40,67,31],
  rowDA:[86,34,78,38,50,54,58,72,54,90,56,72,52,90,76,54,76,68,86,51,92,64],
- rowDB:[86,34,78,38,50,54,58,72,54,90,56,72,52,90,64,44,72,52,86,51,92,64]
+ rowDB:[86,34,78,38,50,54,58,72,54,90,56,72,52,90,64,44,72,52,86,51,92,64],
+ shrolA:[60,15,60,25,60,54,61,72,61,90,58,72,58,90,73,37,63,28,71,38,61,29],
+ shrolB:[60,15,60,25,60,54,61,72,61,90,58,72,58,90,49,14,59,27,47,15,57,28],
+ twistA:[62,15,61,25,60,54,64,72,65,90,56,72,55,90,72,33,84,33,66,35,78,35],
+ twistB:[58,15,59,25,60,54,64,72,65,90,56,72,55,90,54,35,42,35,48,33,36,33],
+ heelTB:[60,15,60,25,59,54,66,72,77,89,58,72,58,90,64,38,72,48,56,40,52,52],
+ buttKA:[60,15,60,25,60,54,61,72,61,90,58,72,58,90,68,36,74,30,54,38,52,50],
+ buttKB:[60,15,60,25,60,54,60,72,46,62,58,72,58,90,54,38,52,50,68,36,74,30],
+ stepAB:[64,15,64,25,64,54,70,72,76,90,60,72,62,90,74,20,78,8,56,20,52,8],
+ xkneeA:[60,15,60,25,60,54,64,72,65,90,56,72,55,90,72,20,63,13,48,20,57,13],
+ xkneeB:[57,16,58,26,60,54,50,58,56,75,56,72,55,90,70,22,62,14,50,44,57,16],
+ wplank:[90,20,84,29,64,57,55,73,46,90,54,73,45,90,95,40,95,27,94,40,94,27],
+ stBirdB:[63,15,62,25,59,54,61,72,61,90,50,69,40,82,72,27,84,19,58,40,56,52],
+ bal:[54,15,54,25,54,54,64,62,60,78,54,72,54,90,62,38,64,52,40,40,26,46],
+ neck:[66,17,60,25,60,54,64,72,65,90,56,72,55,90,74,16,68,10,52,40,50,54],
+ sideS:[52,17,56,27,60,54,64,72,65,90,56,72,55,90,62,12,48,4,50,40,55,50],
+ fig4:[50,29,46,38,36,64,54,54,58,63,56,65,56,90,52,48,56,56,50,49,56,60]
 };
 const chair=(x1,x2,y)=>`M${x1} ${y}H${x2}M${x1+2} ${y}V90M${x2-2} ${y}V90M${x1} ${y}V${y-20}`;
 const FIG={
@@ -260,7 +276,11 @@ const FIG={
  step:{a:'frontA',b:'stepB',front:1}, hipc:{a:'hipcA',b:'hipcB',front:1},
  sitB:{a:'sitA',b:'sitB',p:chair(24,46,66)},
  march:{a:'runA',b:'runB'}, jackS:{a:'frontA',b:'jackSB',front:1}, box:{a:'boxA',b:'boxB',fast:1},
- curl:{a:'curlA',b:'curlB',db:2}, rowD:{a:'rowDA',b:'rowDB',db:1,p:'M84 64H108M86 64V90M106 64V90'}
+ curl:{a:'curlA',b:'curlB',db:2}, rowD:{a:'rowDA',b:'rowDB',db:1,p:'M84 64H108M86 64V90M106 64V90'},
+ shrol:{a:'shrolA',b:'shrolB'}, twist:{a:'twistA',b:'twistB',front:1}, heelT:{a:'stand',b:'heelTB'},
+ buttK:{a:'buttKA',b:'buttKB'}, stepA:{a:'frontA',b:'stepAB',front:1}, xknee:{a:'xkneeA',b:'xkneeB',front:1},
+ wplank:{a:'wplank',b:'wplank',p:'M100 4V90'}, stBird:{a:'stand',b:'stBirdB'}, bal:{a:'bal',b:'bal',p:chair(24,46,66)},
+ neck:{a:'neck',b:'neck',front:1}, sideS:{a:'sideS',b:'sideS',front:1}, hipF:{a:'lungeB',b:'lungeB'}, fig4:{a:'fig4',b:'fig4',p:chair(24,46,66)}
 };
 ['jack','lat','circ','hug'].forEach(k=>FIG[k].front=1);
 const GEST=()=>S.profile?.mode==='gest';
@@ -447,57 +467,104 @@ const DANGER=['Sangramento vaginal','Contrações regulares e doloridas','Perda 
 const CONDS={previa:'Placenta prévia (placenta baixa) depois de 26 semanas',sangra:'Sangramento persistente no 2º ou 3º trimestre',premat:'Risco de parto prematuro',bolsa:'Bolsa rompida',pre:'Pré-eclâmpsia ou pressão alta na gravidez',colo:'Colo do útero curto ou cerclagem',gemeos:'Gêmeos ou mais, com risco de parto prematuro',cora:'Doença do coração ou do pulmão',anemia:'Anemia grave'};
 const PREV={sim:'Sim, com regularidade',asvezes:'Às vezes',nao:'Não me exercitava'};
 
-/* ---------- Treino 01: rotina fixa em 4 blocos, montada pelo Mardonyo ---------- */
+/* ---------- Rotinas fixas (Treino 01, Treino 02...), montadas pelo Mardonyo ---------- */
+/* tipos de bloco: warm (tempo), cardio (trabalho/descanso), str (séries: r = repetições ou t = segundos), stretch (30 s por lado) */
 const SWSENT={at:30,msg:'Agora, troque o sentido.',lbl:['Primeiro sentido','Sentido contrário'],dose:'Um minuto. Na metade, troque o sentido.'};
 const SWLADO={at:30,msg:'Troque de lado.',lbl:['Lado direito','Lado esquerdo'],dose:'30 segundos de cada lado. Comece pelo lado direito.'};
-const T1={title:'Condicionamento inicial',blocks:[
- {name:'Bloco 1 · Aquecimento',dur:'3 min',intro:['Bloco 1, aquecimento. Três minutos leves para esquentar o corpo.','Aquecimento.'],items:[
-  {n:'Marcha estacionária leve',t:60,f:'march',dose:'60 s',demo:'60 segundos',c:'Marche no lugar, sem pressa. Os braços acompanham o movimento.'},
-  {n:'Rotação dos braços',t:60,f:'circ',sw:SWSENT,dose:'60 s',demo:'60 segundos · troca o sentido na metade',c:'Braços abertos na altura dos ombros. Faça círculos: 30 segundos para frente e 30 para trás.'},
-  {n:'Mobilidade do quadril',t:60,f:'hipc',sw:SWSENT,dose:'60 s',demo:'60 segundos · troca o sentido na metade',c:'Mãos na cintura e pés afastados. Faça círculos lentos com o quadril.'}]},
- {name:'Bloco 2 · Resistência',dur:'5 min',intro:['Bloco 2, emagrecimento e resistência. 40 segundos de exercício e 20 de descanso. Tudo sem saltos.','Bloco 2.'],items:[
-  {n:'Marcha acelerada',f:'run',c:'Marche mais rápido, com os joelhos um pouco mais altos e os braços firmes.'},
-  {n:'Polichinelo sem salto',f:'jackS',c:'Abra uma perna para o lado e suba os braços. Volte e troque de perna.'},
-  {n:'Elevação alternada dos joelhos',f:'run',c:'Suba um joelho de cada vez até perto da altura do quadril. Sem saltar.'},
-  {n:'Boxe no ar',f:'box',c:'Pernas afastadas e joelhos soltos. Soque para frente alternando os braços. Sem halteres.'},
-  {n:'Passos laterais',f:'step',c:'Um passo para o lado e junte os pés. Depois, para o outro lado.'}].map(e=>({...e,dose:'40 s',demo:'40 segundos de exercício · 20 de descanso'}))},
- {name:'Bloco 3 · Força',dur:'7 a 12 min',intro:['Bloco 3, força. Movimento controlado, sem pressa.','Bloco 3, força.'],items:[
-  {n:'Agachamento com cadeira',s:2,r:'8',f:'squatC',c:'Sente de leve na cadeira e levante sem usar as mãos. Peso nos calcanhares.'},
-  {n:'Flexão na parede',s:2,r:'8',f:'wall',c:'Mãos na parede na altura do peito. Dobre os cotovelos, aproxime o peito e empurre de volta.'},
-  {n:'Rosca bíceps com halteres',s:2,r:'8',f:'curl',c:'Cotovelos colados ao corpo. Suba os halteres até perto dos ombros e desça devagar. Se pesar, faça sem peso.'},
-  {n:'Remada unilateral com halter',s:1,r:'8 por braço',f:'rowD',c:'Uma mão apoiada na cadeira, costas retas. Puxe o halter até a cintura, com o cotovelo junto ao corpo. Se pesar, faça sem peso.'}]
-  .map(e=>({...e,dose:e.s+' × '+e.r,demo:e.s+(e.s>1?' séries de ':' série de ')+e.r+(/por /.test(e.r)?'':' repetições')+' · 4 segundos por repetição'}))},
- {name:'Bloco 4 · Alongamento',dur:'5 min',intro:['Bloco 4, alongamento. Segure cada posição sem balançar.','Alongamento.'],items:[
-  {n:'Alongamento dos ombros',f:'cross',c:'Puxe o braço esticado na frente do peito com a outra mão.'},
-  {n:'Alongamento do peito',f:'chest',c:'Mão na parede na altura do ombro. Gire o corpo para o lado contrário, devagar.'},
-  {n:'Alongamento anterior das coxas',f:'quad',c:'Em pé, segure o pé atrás, com os joelhos juntos. Apoie a outra mão na parede.'},
-  {n:'Alongamento posterior das pernas',f:'ham',c:'Uma perna à frente, calcanhar no chão. Incline o tronco com as costas retas.'},
-  {n:'Alongamento das panturrilhas',f:'calfS',c:'Mãos na parede, uma perna atrás esticada e o calcanhar no chão.'}].map(e=>({...e,t:60,sw:SWLADO,dose:'30 s/lado',demo:'30 segundos de cada lado'}))}
-]};
+const SWPERNA={at:20,msg:'Troque de perna.',lbl:['Perna direita','Perna esquerda'],dose:'20 segundos em cada perna. Comece apoiando na perna direita.'};
+const EX={ /* biblioteca: cada exercício uma vez só, reaproveitado entre os treinos */
+ marchL:{n:'Marcha estacionária leve',f:'march',c:'Marche no lugar, sem pressa. Os braços acompanham o movimento.'},
+ armRot:{n:'Rotação dos braços',f:'circ',sw:SWSENT,c:'Braços abertos na altura dos ombros. Faça círculos: 30 segundos para frente e 30 para trás.'},
+ hipRot:{n:'Mobilidade do quadril',f:'hipc',sw:SWSENT,c:'Mãos na cintura e pés afastados. Faça círculos lentos com o quadril.'},
+ shRot:{n:'Rotação dos ombros',f:'shrol',sw:SWSENT,c:'Pontas dos dedos nos ombros. Faça círculos com os cotovelos, devagar.'},
+ trunkRot:{n:'Rotação suave do tronco',f:'twist',c:'Pés firmes e joelhos soltos. Gire o tronco de um lado para o outro, sem forçar.'},
+ marchF:{n:'Marcha acelerada',f:'run',c:'Marche mais rápido, com os joelhos um pouco mais altos e os braços firmes.'},
+ jackS:{n:'Polichinelo sem salto',f:'jackS',c:'Abra uma perna para o lado e suba os braços. Volte e troque de perna.'},
+ kneeUp:{n:'Elevação alternada dos joelhos',f:'run',c:'Suba um joelho de cada vez até perto da altura do quadril. Sem saltar.'},
+ box:{n:'Boxe no ar',f:'box',c:'Pernas afastadas e joelhos soltos. Soque para frente alternando os braços. Sem halteres.'},
+ sideStep:{n:'Passos laterais',f:'step',c:'Um passo para o lado e junte os pés. Depois, para o outro lado.'},
+ heelTap:{n:'Toque alternado dos calcanhares à frente',f:'heelT',c:'Leve um pé à frente e toque o calcanhar no chão. Volte e troque de pé.'},
+ buttKick:{n:'Elevação dos calcanhares para trás',f:'buttK',c:'Dobre um joelho e leve o calcanhar para trás, perto do glúteo. Alterne as pernas, sem saltar.'},
+ sideStepA:{n:'Passos laterais com movimento dos braços',f:'stepA',c:'Passo para o lado subindo os braços. Junte os pés e baixe os braços. Depois, para o outro lado.'},
+ xKnee:{n:'Elevação cruzada dos joelhos',f:'xknee',c:'Mãos atrás da cabeça. Suba um joelho em direção ao cotovelo do lado contrário. Alterne.'},
+ sqChair:{n:'Agachamento com cadeira',f:'squatC',c:'Sente de leve na cadeira e levante sem usar as mãos. Peso nos calcanhares.'},
+ wallPush:{n:'Flexão na parede',f:'wall',c:'Mãos na parede na altura do peito. Dobre os cotovelos, aproxime o peito e empurre de volta.'},
+ curl:{n:'Rosca bíceps com halteres',f:'curl',c:'Cotovelos colados ao corpo. Suba os halteres até perto dos ombros e desça devagar. Se pesar, faça sem peso.'},
+ rowD:{n:'Remada unilateral com halter',f:'rowD',c:'Uma mão apoiada na cadeira, costas retas. Puxe o halter até a cintura, com o cotovelo junto ao corpo. Se pesar, faça sem peso.'},
+ wallPlank:{n:'Prancha na parede',f:'wplank',c:'Antebraços apoiados na parede e pés um pouco afastados para trás. Corpo alinhado, barriga firme. Respire normalmente.'},
+ stBird:{n:'Extensão alternada de braço e perna em pé',f:'stBird',c:'Estique com calma um braço à frente e a perna contrária para trás. Volte e troque. Se precisar, apoie a outra mão na cadeira.'},
+ balance:{n:'Equilíbrio sobre uma perna',f:'bal',sw:SWPERNA,c:'Segure no encosto da cadeira e tire um pé do chão. Fique firme, olhando para frente.'},
+ shS:{n:'Alongamento dos ombros',f:'cross',c:'Puxe o braço esticado na frente do peito com a outra mão.'},
+ chestS:{n:'Alongamento do peito',f:'chest',c:'Mão na parede na altura do ombro. Gire o corpo para o lado contrário, devagar.'},
+ quadS:{n:'Alongamento anterior das coxas',f:'quad',c:'Em pé, segure o pé atrás, com os joelhos juntos. Apoie a outra mão na parede.'},
+ hamS:{n:'Alongamento posterior das pernas',f:'ham',c:'Uma perna à frente, calcanhar no chão. Incline o tronco com as costas retas.'},
+ calfS:{n:'Alongamento das panturrilhas',f:'calfS',c:'Mãos na parede, uma perna atrás esticada e o calcanhar no chão.'},
+ neckS:{n:'Alongamento lateral do pescoço',f:'neck',c:'Incline a cabeça para o lado, levando a orelha em direção ao ombro. A mão só apoia, sem puxar.'},
+ trunkS:{n:'Alongamento lateral do tronco',f:'sideS',c:'Suba um braço e incline o tronco para o lado contrário, devagar.'},
+ hipS:{n:'Alongamento do quadril',f:'hipF',c:'Um passo grande à frente e desça um pouco, com o tronco reto. Sinta a frente do quadril de trás.'},
+ gluteS:{n:'Alongamento dos glúteos sentado',f:'fig4',c:'Sentado na cadeira, apoie o tornozelo sobre o joelho contrário e incline o tronco à frente.'}
+};
+const ROUT={
+ T1:{num:'01',spk:'zero um',title:'Condicionamento inicial',sub:'Emagrecimento, força e flexibilidade, em 4 blocos guiados por voz.',equip:['2 halteres de 4 kg','cadeira firme','parede'],blocks:[
+  {k:'warm',name:'Aquecimento',dur:'3 min',intro:'Três minutos leves para esquentar o corpo.',items:[['marchL',60],['armRot',60],['hipRot',60]],
+   tr:{t:20,title:'Agora: resistência',f:'Aquecimento concluído! Respire fundo.'}},
+  {k:'cardio',name:'Resistência',nameV:'emagrecimento e resistência',dur:'5 min',items:['marchF','jackS','kneeUp','box','sideStep'],
+   tr:{t:45,title:'Pegue os halteres',f:'Bloco 2 concluído! Beba um gole de água, pegue os halteres e deixe a cadeira por perto.',s:'Bloco 2 concluído. Pegue os halteres.'}},
+  {k:'str',name:'Força',dur:'7 a 12 min',intro:'Movimento controlado, sem pressa.',items:[['sqChair',2,'8'],['wallPush',2,'8'],['curl',2,'8'],['rowD',1,'8 por braço']],
+   tr:{t:20,title:'Agora: alongamento',f:'Força concluída! Solte os halteres.',s:'Força concluída.'}},
+  {k:'stretch',name:'Alongamento',dur:'5 min',items:['shS','chestS','quadS','hamS','calfS']}]},
+ T2:{num:'02',spk:'zero dois',title:'Resistência e mobilidade',sub:'Emagrecimento, fôlego, abdômen, equilíbrio e flexibilidade. Sem halteres.',equip:['cadeira firme','parede'],blocks:[
+  {k:'warm',name:'Aquecimento',dur:'3 min',intro:'Três minutos leves para esquentar o corpo.',items:[['marchL',60],['shRot',60],['trunkRot',60]],
+   tr:{t:20,title:'Agora: resistência',f:'Aquecimento concluído! Respire fundo.'}},
+  {k:'cardio',name:'Resistência',nameV:'emagrecimento e resistência',dur:'6 min',items:['marchF','heelTap','buttKick','sideStepA','xKnee','box'],
+   tr:{t:30,title:'Agora: abdômen e equilíbrio',f:'Bloco 2 concluído! Beba um gole de água e deixe a cadeira perto da parede.',s:'Bloco 2 concluído.'}},
+  {k:'str',name:'Abdômen e equilíbrio',nameV:'abdômen, equilíbrio e estabilidade',dur:'5 min',intro:'Movimentos lentos e controlados. Use apoio sempre que precisar.',items:[['wallPlank',2,null,20],['stBird',2,'6 por lado'],['balance',1,null,40]],
+   tr:{t:20,title:'Agora: alongamento',f:'Bloco 3 concluído! Muito bem.',s:'Bloco 3 concluído.'}},
+  {k:'stretch',name:'Alongamento',dur:'6 min',intro:'Tudo bem suave, sem movimentos bruscos e sem sentir dor.',items:['neckS','trunkS','hipS','gluteS','hamS','calfS']}]}
+};
+const RMODE={full:'Completo',leve:'Versão leve',mob:'Só mobilidade e alongamento'};
+const isR=t=>!!ROUT[t];
 const FEELT1={mfacil:'Muito fácil',certa:'Na medida certa',cansativo:'Muito cansativo',dor:'Senti dor ou desconforto'};
 const FEELALL={...FEELG,...FEELT1};
 const usingT1=()=>!GEST()&&S.plan!=='abc';
-function stepsT1(){
-  const st=[],B=T1.blocks,rs=()=>S.restPref&&S.restPref!=='auto'?+S.restPref:30;
-  const head=(bi,o)=>Object.assign(o,{bl:bi,intro:B[bi].intro[0],introS:B[bi].intro[1]});
-  B[0].items.forEach(e=>st.push(head(0,{k:'time',ph:'Aquecimento',n:e.n,c:e.c,f:e.f,t:e.t,sw:e.sw})));
-  st.push({k:'rest',tr:1,t:20,ph:'Aquecimento concluído',title:'Agora: resistência',next:B[1].items[0].n,
-    sayF:`Aquecimento concluído! Respire fundo. Em 20 segundos começa o bloco de resistência, com ${B[1].items[0].n}.`,sayS:`Aquecimento concluído. A seguir, ${B[1].items[0].n}.`});
-  B[1].items.forEach((e,i,a)=>{st.push(head(1,{k:'time',ph:`Resistência · ${i+1} de ${a.length}`,n:e.n,c:e.c,f:e.f,t:40}));
-    if(i<a.length-1)st.push({k:'rest',ph:'Descanso',t:20,next:a[i+1].n});});
-  st.push({k:'rest',tr:1,t:45,ph:'Bloco 2 concluído',title:'Pegue os halteres',next:B[2].items[0].n,
-    sayF:`Bloco 2 concluído! Beba um gole de água, pegue os halteres e deixe a cadeira por perto. A seguir, ${B[2].items[0].n}.`,sayS:'Bloco 2 concluído. Pegue os halteres.'});
-  B[2].items.forEach((e,i,a)=>{for(let s=0;s<e.s;s++){
-    st.push(head(2,{k:'reps',ph:`Força · série ${s+1} de ${e.s}`,n:e.n,c:e.c,f:e.f,r:e.r,cad:4}));
-    const lastSet=s===e.s-1,lastEx=i===a.length-1;
-    if(!(lastSet&&lastEx))st.push({k:'rest',ph:'Descanso',t:rs(),next:lastSet?a[i+1].n:e.n+' · série '+(s+2)});}});
-  st.push({k:'rest',tr:1,t:20,ph:'Força concluída',title:'Agora: alongamento',next:B[3].items[0].n,
-    sayF:`Força concluída! Solte os halteres. A seguir, ${B[3].items[0].n}.`,sayS:'Força concluída. Alongamento a seguir.'});
-  B[3].items.forEach(e=>st.push(head(3,{k:'time',ph:'Alongamento',n:e.n,c:e.c,f:e.f,t:e.t,sw:e.sw})));
+/* próxima rotina: alterna 01 e 02 conforme a última feita */
+function nextR(){const l=[...S.history].reverse().find(x=>isR(x.type));const ids=Object.keys(ROUT);
+  return l?ids[(ids.indexOf(l.type)+1)%ids.length]:'T1';}
+/* itens de um bloco já com dose, para a lista e a demonstração */
+function bItems(b,m='full'){const lv=m==='leve';
+  return b.items.map(it=>{const [id,a,r,t]=Array.isArray(it)?it:[it];const e={...EX[id],id};
+    if(b.k==='warm')Object.assign(e,{t:a,dose:a+' s',demo:a+' segundos'+(e.sw?' · troca o sentido na metade':'')});
+    else if(b.k==='cardio'){const w=lv?30:40,rs=lv?30:20;Object.assign(e,{t:w,rs,dose:w+' s',demo:`${w} segundos de exercício · ${rs} de descanso`});}
+    else if(b.k==='str'){const s=lv?1:a;Object.assign(e,{s,r,t});
+      e.dose=r?`${s} × ${r}`:e.sw?`${s} × ${t/2} s/perna`:`${s} × ${t} s`;
+      e.demo=(s>1?s+' séries de ':s+' série de ')+(r?(/por /.test(r)?r.replace('por','repetições por'):r+' repetições')+' · 4 segundos por repetição':e.sw?t/2+' segundos em cada perna':t+' segundos');}
+    else Object.assign(e,{t:60,sw:SWLADO,dose:'30 s/lado',demo:'30 segundos de cada lado'});
+    return e;});}
+function rBlocks(id,m){const B=ROUT[id].blocks;return m==='mob'?B.filter(b=>b.k==='warm'||b.k==='stretch'):B;}
+function stepsR(id,m='full'){
+  const st=[],BL=rBlocks(id,m),rs=()=>S.restPref&&S.restPref!=='auto'?+S.restPref:30;
+  BL.forEach((b,bi)=>{const its=bItems(b,m),no=`Bloco ${bi+1}`;
+    let intro=b.k==='cardio'?`${its[0].t} segundos de exercício e ${its[0].rs} de descanso. Tudo sem saltos.`:b.intro||'';
+    if(b.k==='stretch'&&!b.intro)intro='Segure cada posição sem balançar.';
+    const head=o=>Object.assign(o,{bl:bi,intro:`${no}, ${b.nameV||b.name.toLowerCase()}. ${intro}`,introS:`${no}, ${b.name.toLowerCase()}.`});
+    its.forEach((e,i)=>{
+      if(b.k==='warm'||b.k==='stretch')st.push(head({k:'time',ph:b.name,n:e.n,c:e.c,f:e.f,t:e.t,sw:e.sw}));
+      else if(b.k==='cardio'){st.push(head({k:'time',ph:`${b.name} · ${i+1} de ${its.length}`,n:e.n,c:e.c,f:e.f,t:e.t}));
+        if(i<its.length-1)st.push({k:'rest',ph:'Descanso',t:e.rs,next:its[i+1].n});}
+      else for(let s=0;s<e.s;s++){
+        const ph=`${b.name} · série ${s+1} de ${e.s}`;
+        st.push(head(e.r?{k:'reps',ph,n:e.n,c:e.c,f:e.f,r:e.r,cad:4}:{k:'time',ph,n:e.n,c:e.c,f:e.f,t:e.t,sw:e.sw}));
+        const lastSet=s===e.s-1,lastEx=i===its.length-1;
+        if(!(lastSet&&lastEx))st.push({k:'rest',ph:'Descanso',t:rs(),next:lastSet?its[i+1].n:e.n+' · série '+(s+2)});}});
+    const nb=BL[bi+1];
+    if(nb){const tr=b.tr&&ROUT[id].blocks[ROUT[id].blocks.indexOf(b)+1]===nb?b.tr:{t:15,title:'Agora: '+nb.name.toLowerCase(),f:'Aquecimento concluído! Agora, alongamento.'};
+      const nx=bItems(nb,m)[0].n;
+      st.push({k:'rest',tr:1,t:tr.t,ph:b.name+' concluído',title:tr.title,next:nx,sayF:`${tr.f} A seguir, ${nx}.`,sayS:tr.s||`A seguir, ${nx}.`});}
+  });
   st.forEach((s,i)=>{if(s.k!=='rest'){const nx=st.slice(i+1).find(z=>z.k!=='rest');s.next=nx&&nx.n!==s.n?nx.n:null;}});
   return st;
 }
-const estT1=()=>Math.round(estSec(stepsT1())/60);
+const estR=(id,m)=>Math.round(estSec(stepsR(id,m))/60);
 
 /* troca de modo: as variáveis abaixo apontam para os dados do modo atual */
 let W,WARM,WARM_S,MOB,COOLS,LV,REST,DUR,FEEL;
@@ -651,26 +718,35 @@ const prepRows=t=>`<details class="more"><summary>Antes: 2 min de mobilidade</su
 const dangerCard=open=>`<section class="card"><details class="more" style="border:0;padding:0" ${open?'open':''}><summary style="color:var(--work)">Pare e procure o médico se sentir</summary>
   <ul class="notes" style="margin-top:8px">${DANGER.map(d=>`<li>${d}</li>`).join('')}</ul></details></section>`;
 function vT1(){
-  const L=S.history.filter(x=>x.type==='T1'),lp=L[L.length-1],done=thisWeek().length,G=weeklyGoal();
+  const ids=Object.keys(ROUT),nx=nextR(),sel=ROUT[S.rsel]?S.rsel:nx,R=ROUT[sel];
+  const L=S.history.filter(x=>isR(x.type)),lp=L[L.length-1],done=thisWeek().length,G=weeklyGoal();
+  const pain=S.lastPain&&Date.now()-new Date(S.lastPain)<3*864e5;
   let h=`<div class="stack">`;
-  if(S.lastPain&&Date.now()-new Date(S.lastPain)<3*864e5)h+=`<section class="card" style="border-color:var(--work)"><h3>Você sentiu dor ou desconforto no último treino</h3>
-    <p class="muted">Descanse hoje. Se a dor continuar, ou se você teve dor no peito, tontura ou falta de ar fora do normal, procure um médico antes de treinar de novo.</p>
-    <button class="ghost" data-okpain="1">Estou bem, ocultar aviso</button></section>`;
-  h+=`<section class="card hero"><span class="label">Seu treino agora · Iniciante · leve</span>
-    <h2 style="font-size:28px;overflow-wrap:anywhere">Treino 01: ${T1.title}</h2>
-    <p>Emagrecimento, força e flexibilidade, em 4 blocos guiados por voz.</p>
-    <div class="chips"><span class="chip">≈ ${estT1()} min</span><span class="chip">2 halteres de 4 kg</span><span class="chip">cadeira firme</span><span class="chip">parede</span></div>
-    <button class="btn" data-start="T1">Começar treino 01</button></section>`;
-  if(lp)h+=`<section class="card"><span class="label">Última avaliação · ${dDate(lp.date)}</span><h3>${FEELT1[lp.feel]||FEELALL[lp.feel]}</h3>
-    <p class="muted" style="font-size:14px">${L.length} ${L.length>1?'vezes feito':'vez feito'}. As avaliações ficam no histórico e servem de base para montar o próximo treino.</p></section>`;
-  h+=`<section class="card"><span class="label">O que tem no treino 01</span>
-    ${T1.blocks.map(b=>`<div><h3 style="margin-top:4px">${b.name} <span class="muted" style="font-weight:600;font-size:15px">· ${b.dur}</span></h3>${b.items.map(e=>exRow(e,false)).join('')}</div>`).join('')}
-    <p class="muted" style="font-size:14px">Descanso de ${S.restPref&&S.restPref!=='auto'?fmtRest(+S.restPref):'30 s'} no bloco de força, com +15 s se precisar. Pesou? Faça a rosca e a remada sem peso.</p>
+  if(pain)h+=`<section class="card" style="border-color:var(--work)"><h3>Você sentiu dor ou desconforto no último treino</h3>
+    <p class="muted">Hoje, prefira só mobilidade e alongamento, ou descanse. Se a dor continuar, ou se você teve dor no peito, tontura ou falta de ar fora do normal, procure um médico antes de treinar de novo.</p>
+    <button class="btn" data-start="${sel}" data-mode="mob">Só mobilidade e alongamento</button>
+    <button class="ghost" data-okpain="1" style="margin-top:8px">Estou bem, ocultar aviso</button></section>`;
+  h+=`<div class="seg" role="tablist">${ids.map(i=>`<button class="${i===sel?'on':''}" data-rsel="${i}">Treino ${ROUT[i].num}${i===nx?'<small style="display:block;font-weight:600;font-size:12px;opacity:.75">próximo</small>':''}</button>`).join('')}</div>`;
+  h+=`<section class="card hero"><span class="label">${sel===nx?'Seu próximo treino':'Treino escolhido'} · Iniciante · leve</span>
+    <h2 style="font-size:28px;overflow-wrap:anywhere">Treino ${R.num}: ${R.title}</h2>
+    <p>${R.sub}</p>
+    <div class="chips"><span class="chip">≈ ${estR(sel,'full')} min</span>${R.equip.map(q=>`<span class="chip">${q}</span>`).join('')}</div>
+    <button class="btn" data-start="${sel}">Começar treino ${R.num}</button></section>`;
+  h+=`<section class="card"><h3>Cansado ou com dor do treino anterior?</h3>
+    <p class="muted" style="font-size:14px">Faça uma versão mais tranquila do treino ${R.num}.</p>
+    <button class="ghost" data-start="${sel}" data-mode="leve">Versão leve · ≈ ${estR(sel,'leve')} min</button>
+    <p class="muted" style="font-size:13px;margin:4px 0 10px">1 série em cada exercício de força e resistência com 30 s de exercício e 30 s de descanso.</p>
+    <button class="ghost" data-start="${sel}" data-mode="mob">Só mobilidade e alongamento · ≈ ${estR(sel,'mob')} min</button></section>`;
+  if(lp)h+=`<section class="card"><span class="label">Última avaliação · ${dDate(lp.date)} · treino ${ROUT[lp.type].num}</span><h3>${FEELALL[lp.feel]||''}</h3>
+    <p class="muted" style="font-size:14px">${L.length} ${L.length>1?'treinos feitos':'treino feito'}. As avaliações ficam no histórico e servem de base para montar os próximos treinos.</p></section>`;
+  h+=`<section class="card"><span class="label">O que tem no treino ${R.num}</span>
+    ${R.blocks.map((b,i)=>`<div><h3 style="margin-top:4px">Bloco ${i+1} · ${b.name} <span class="muted" style="font-weight:600;font-size:15px">· ${b.dur}</span></h3>${bItems(b).map(e=>exRow(e,false)).join('')}</div>`).join('')}
+    <p class="muted" style="font-size:14px">Descanso de ${S.restPref&&S.restPref!=='auto'?fmtRest(+S.restPref):'30 s'} entre as séries, com +15 s se precisar.${sel==='T1'?' Pesou? Faça a rosca e a remada sem peso.':''}</p>
     <p style="font-size:14px"><b>Intensidade confortável, sem forçar.</b> Pare o treino se sentir dor, tontura, dor no peito ou falta de ar fora do normal.</p>
     <button class="ghost" data-go="plano">Ajustar voz, ritmo e descanso</button></section>`;
   h+=`<section class="card"><div class="row" style="justify-content:space-between"><h3>Meta da semana</h3><span class="num" style="font-size:22px;font-weight:700">${Math.min(done,G)}/${G}</span></div>
     <div class="week" style="grid-template-columns:repeat(${G},1fr)">${Array.from({length:G},(_,i)=>`<span class="${i<done?'on':''}"></span>`).join('')}</div>
-    <p class="muted" style="font-size:14px">Meta: ${G} treinos por semana. Nos outros dias, caminhe 30 minutos.</p></section>`;
+    <p class="muted" style="font-size:14px">Meta: ${G} treinos por semana, alternando o 01 e o 02. Nos outros dias, caminhe 30 minutos.</p></section>`;
   h+=`<section class="card"><h3>Treinos A, B e C</h3><p class="muted" style="font-size:14px">Os treinos antigos continuam guardados no app.</p><button class="ghost" data-plan="abc">Voltar a usar A, B e C</button></section>`;
   return h+`</div>`;
 }
@@ -701,7 +777,7 @@ function vHoje(){
     <div class="week" style="grid-template-columns:repeat(${G},1fr)">${Array.from({length:G},(_,i)=>`<span class="${i<done?'on':''}"></span>`).join('')}</div>
     <p class="muted" style="font-size:14px">${G} treinos por semana, na ordem ${rotation().join(', ')}.${ad?' Na fase de adaptação, não passe disso mesmo com vontade.':''} ${g?'Nos outros dias, caminhadas leves de 20 a 30 minutos, se o médico concordar.':'Nos outros dias, caminhe 30 minutos.'}</p></section>`;
   if(g)h+=dangerCard(false);
-  else h+=`<section class="card"><h3>Treino 01: ${T1.title}</h3><p class="muted" style="font-size:14px">Rotina fixa em 4 blocos, com halteres de 4 kg.</p><button class="ghost" data-plan="T1">Usar o treino 01</button></section>`;
+  else h+=`<section class="card"><h3>Treinos 01 e 02</h3><p class="muted" style="font-size:14px">Rotinas fixas em 4 blocos, guiadas por voz.</p><button class="ghost" data-plan="T1">Usar os treinos 01 e 02</button></section>`;
   return h+`</div>`;
 }
 function sayTest(){const was=S.voice;S.voice=true;
@@ -710,7 +786,7 @@ function settingsCard(){
   const auto=W.A.restS?W.A.restS[S.levels.A]:REST[S.levels.A],cur=S.restPref||'auto';
   const opts=[['auto','Automático'],...RESTOPTS().map(t=>[String(t),fmtRest(t)])];
   return `<section class="card" id="ajustes"><span class="label">Ajustes do treino</span>
-    <div class="field"><span>Descanso entre as séries</span><small>No automático, o app usa ${usingT1()?'30 s no treino 01':fmtRest(auto)+' no seu nível atual'}. Dá para mudar também durante o descanso, com −15 s e +15 s.</small>
+    <div class="field"><span>Descanso entre as séries</span><small>No automático, o app usa ${usingT1()?'30 s nos treinos 01 e 02':fmtRest(auto)+' no seu nível atual'}. Dá para mudar também durante o descanso, com −15 s e +15 s.</small>
       <div class="opts">${opts.map(([k,v])=>`<button type="button" class="pill" aria-pressed="${String(cur)===k}" data-rest="${k}">${v}</button>`).join('')}</div></div>
     <div class="field"><span>Contagem das repetições pela voz</span><small>A voz conta cada repetição no ritmo do exercício e passa sozinha para o descanso.</small>
       <div class="opts"><button type="button" class="pill" aria-pressed="${countOn()}" data-count="1">Ligada</button><button type="button" class="pill" aria-pressed="${!countOn()}" data-count="0">Desligada</button></div></div>
@@ -773,7 +849,7 @@ function vHist(){
     <div><span class="num">${thisWeek().length}</span><span class="label">nesta semana</span></div></div>
     <div><span class="label">Treinos por semana</span>${svg}</div></section>`+(GEST()?'':weightCard());
   if(!H.length)h+=`<section class="card"><h3>Seu primeiro treino aparece aqui</h3><p class="muted">Termine uma sessão e marque como foi. O registro fica salvo neste aparelho.</p><button class="btn" data-go="hoje">Ir para o treino de hoje</button></section>`;
-  else h+=`<section class="card"><span class="label">Sessões</span><div>${H.slice().reverse().map(x=>`<div class="hist"><div><span class="tag ${x.type}">${x.type==='T1'?'01':x.type}</span><b>${x.type==='T1'?T1.title:(x.mode==='gest'?WG:WN)[x.type].title}</b><div class="muted" style="font-size:13px;margin-left:30px">${dDate(x.date)} · ${x.type==='T1'?'Iniciante':(x.mode==='gest'?LVG:LVN)[x.level]}</div></div><div style="text-align:right"><span class="num" style="font-size:18px;font-weight:700">${x.mins} min</span><div class="muted" style="font-size:13px">${FEELALL[x.feel]||''}</div></div></div>`).join('')}</div></section>`;
+  else h+=`<section class="card"><span class="label">Sessões</span><div>${H.slice().reverse().map(x=>`<div class="hist"><div><span class="tag ${x.type}">${isR(x.type)?ROUT[x.type].num:x.type}</span><b>${isR(x.type)?ROUT[x.type].title+(x.var&&x.var!=='full'?' · '+RMODE[x.var].toLowerCase():''):(x.mode==='gest'?WG:WN)[x.type].title}</b><div class="muted" style="font-size:13px;margin-left:30px">${dDate(x.date)} · ${isR(x.type)?'Iniciante':(x.mode==='gest'?LVG:LVN)[x.level]}</div></div><div style="text-align:right"><span class="num" style="font-size:18px;font-weight:700">${x.mins} min</span><div class="muted" style="font-size:13px">${FEELALL[x.feel]||''}</div></div></div>`).join('')}</div></section>`;
   return h+`</div>`;
 }
 function weightCard(){
@@ -884,7 +960,7 @@ document.addEventListener('submit',e=>{
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('#session'))return;
-  if(b.dataset.start)startSession(b.dataset.start);
+  if(b.dataset.start)startSession(b.dataset.start,b.dataset.mode||'full');
   else if(b.dataset.dur){S.dur=+b.dataset.dur;save();route();}
   else if(b.dataset.lv){const[t,i]=b.dataset.lv.split(':');S.levels[t]=+i;save();route();}
   else if(b.dataset.up){S.levels[b.dataset.up]++;save();route();}
@@ -900,6 +976,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.vmode){S.vmode=b.dataset.vmode;save();route();sayTest();}
   else if(b.dataset.vtest){sayTest();}
   else if(b.dataset.pmode){PMODE=b.dataset.pmode;route();}
+  else if(b.dataset.rsel){S.rsel=b.dataset.rsel;save();route();}
   else if(b.dataset.plan){S.plan=b.dataset.plan;save();route();window.scrollTo(0,0);}
   else if(b.dataset.okpain){S.lastPain=null;save();route();}
   else if(b.dataset.okdisc){S.lastDiscomfort=null;save();route();}
@@ -956,7 +1033,7 @@ function introFor(i){
   return (!prev||phaseOf(prev)!==phaseOf(s))&&tab[phaseOf(s)]?tab[phaseOf(s)]+' ':'';
 }
 function announce(s,cb){
-  const T=X.type==='T1',pv=X.steps[X.i-1];
+  const T=isR(X.type),pv=X.steps[X.i-1];
   /* treino 01: avisa o fim do descanso e explica o movimento antes da contagem 3, 2, 1 */
   const intro=s.k==='rest'?'':(T&&pv&&pv.ph==='Descanso'?V('Fim do descanso. ',''):'')+introFor(X.i);
   const how1=T&&s.k!=='rest'?V(s.c+' ',''):'';
@@ -999,15 +1076,15 @@ function repTick(s){
 const sideLabel=ri=>{const t=ri.sd[0][(X.rep?X.rep.side:1)-1].replace(/^(a|o) /,'');return t[0].toUpperCase()+t.slice(1);};
 function repShow(ri){const b=$('#repn'),u=$('#repside');if(b)b.textContent=X.rep.i;if(u&&ri.sides>1)u.textContent=sideLabel(ri);}
 function beep(f,d){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d);}catch(e){}}
-async function startSession(type){
+async function startSession(type,mode='full'){
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
   keepAwake();
-  if(type==='T1'){
-    const steps=stepsT1();steps.unshift({k:'rest',ph:'Prepare-se',t:6,next:steps[0].n});
-    const demo=T1.blocks.flatMap(b=>b.items.map(e=>({...e,dose:b.name.split(' · ')[1]+' · '+e.demo})));
-    X={type,steps,demo,di:0,mode:'demo',i:0,t0:Date.now(),end:0,left:0,paused:false,last:-1,confirm:false,done:false};
+  if(isR(type)){const R=ROUT[type];
+    const steps=stepsR(type,mode);steps.unshift({k:'rest',ph:'Prepare-se',t:6,next:steps[0].n});
+    const demo=rBlocks(type,mode).flatMap(b=>bItems(b,mode).map(e=>({...e,dose:b.name+' · '+e.demo})));
+    X={type,rmode:mode,steps,demo,di:0,mode:'demo',i:0,t0:Date.now(),end:0,left:0,paused:false,last:-1,confirm:false,done:false};
     $('#session').hidden=false;document.body.style.overflow='hidden';renderS();
-    say(V('Treino zero um. Veja os exercícios antes de começar, ou pule a demonstração. Mantenha um ritmo confortável. Se sentir dor, tontura, dor no peito ou falta de ar fora do normal, pare o treino.','Treino zero um.'));
+    say(V(`Treino ${R.spk}${mode==='full'?'':', '+RMODE[mode].toLowerCase()}. Veja os exercícios antes de começar, ou pule a demonstração. Mantenha um ritmo confortável. Se sentir dor, tontura, dor no peito ou falta de ar fora do normal, pare o treino.`,`Treino ${R.spk}.`));
     return;
   }
   const cfg=config(type),steps=makeSteps(type,cfg),lv=S.levels[type],w=W[type];
@@ -1026,11 +1103,11 @@ function enter(){const s=X.steps[X.i];X.paused=false;X.last=-1;X.said={};X.stepS
   if(s.t){X.left=s.t;X.end=Date.now()+s.t*1000;}renderS();announce(s,()=>go(tok));}
 function go(tok){if(!X||X.tok!==tok||!X.wait)return;const s=X.steps[X.i];if(!s)return;
   /* treino 01: contagem de preparação 3, 2, 1 antes de começar */
-  if(X.type==='T1'&&!X.pcDone){if(!X.pc){X.pc={end:Date.now()+3000,last:4};renderS();}return;}
+  if(isR(X.type)&&!X.pcDone){if(!X.pc){X.pc={end:Date.now()+3000,last:4};renderS();}return;}
   X.wait=false;X.pc=null;
   if(s.t)X.end=Date.now()+X.left*1000;if(X.rep)X.rep.last=Date.now();renderS();}
 function advance(){X.i++;if(X.i>=X.steps.length){finish();return;}beep(1320,.25);enter();}
-function finish(){X.done=true;X.mins=Math.max(1,Math.round((Date.now()-X.t0)/60000));renderS();say(X.type==='T1'?'Treino concluído. Mandou bem! Como você se sentiu?':'Treino concluído. Mandou bem!');}
+function finish(){X.done=true;X.mins=Math.max(1,Math.round((Date.now()-X.t0)/60000));renderS();say(isR(X.type)?'Treino concluído. Mandou bem! Como você se sentiu?':'Treino concluído. Mandou bem!');}
 setInterval(()=>{
   if(X&&X.pc&&!X.done&&!X.confirm&&X.mode!=='demo'){const sec=Math.ceil((X.pc.end-Date.now())/1000);
     if(sec>0&&sec<X.pc.last){X.pc.last=sec;if(S.voice===false)beep(880,.12);else say(NUM[sec]);const p=$('#pcn');if(p)p.textContent=sec;}
@@ -1049,9 +1126,9 @@ setInterval(()=>{
 },200);
 function renderS(){
   const el=$('#session');
-  if(X.done){const T=X.type==='T1';
-    el.innerHTML=`<div class="s-in"><div class="s-top"><span class="label" style="flex:1">Treino ${T?'01':X.type} concluído</span></div>
-      <div class="stage rest"><div><span class="label">${T?T1.title:W[X.type].title}</span><h2>Mandou bem!</h2></div>
+  if(X.done){const T=isR(X.type);
+    el.innerHTML=`<div class="s-in"><div class="s-top"><span class="label" style="flex:1">Treino ${T?ROUT[X.type].num:X.type} concluído</span></div>
+      <div class="stage rest"><div><span class="label">${T?ROUT[X.type].title:W[X.type].title}</span><h2>Mandou bem!</h2></div>
       <div class="mainrow"><span class="big num">${X.mins}</span><span class="unit">minutos</span></div>
       <p class="cue">${T?'Como você se sentiu? Sua resposta fica registrada e orienta o próximo treino.':GEST()?'Como você se sentiu? Se sentiu qualquer desconforto, marque abaixo.':'Como foi o treino? Isso ajuda a decidir quando subir de nível.'}</p></div>
       <div class="s-ctrl">${Object.entries(T?FEELT1:FEEL).map(([k,v],i)=>`<button class="${i===1?'btn wide':'ghost'}" ${k==='desconf'||k==='dor'?'style="grid-column:1/-1"':''} data-feel="${k}">${v}</button>`).join('')}</div></div>`;
@@ -1100,8 +1177,8 @@ const confirmBox=()=>`<div class="confirm"><div class="card"><h3>Encerrar o trei
 function closeS(){$('#session').hidden=true;document.body.style.overflow='';letSleep();X=null;route();}
 $('#session').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!X)return;const a=b.dataset.s;
-  if(b.dataset.feel&&X.type==='T1'){const f=b.dataset.feel;
-    S.history.push({date:new Date().toISOString(),type:'T1',level:0,mins:X.mins,feel:f,mode:'n'});
+  if(b.dataset.feel&&isR(X.type)){const f=b.dataset.feel;
+    S.history.push({date:new Date().toISOString(),type:X.type,var:X.rmode,level:0,mins:X.mins,feel:f,mode:'n'});
     if(f==='dor')S.lastPain=new Date().toISOString();
     save();closeS();location.hash=f==='dor'?'hoje':'historico';return;}
   if(b.dataset.feel){S.history.push({date:new Date().toISOString(),type:X.type,level:S.levels[X.type],mins:X.mins,feel:b.dataset.feel,mode:GEST()?'gest':'n'});
